@@ -1,0 +1,7 @@
+{
+  "name": "cpp-glut-snake",
+  "description": "Snake game in C++ using OpenGL/GLUT with difficulty menu and score persistence.",
+  "visibility": "public",
+  "topics": ["c++", "opengl", "glut", "freeglut", "game", "snake"],
+  "recommended_license": "MIT"
+}

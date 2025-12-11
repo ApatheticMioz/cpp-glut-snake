@@ -1,0 +1,50 @@
+# Build artifacts
+*.o
+*.obj
+*.so
+*.dll
+*.dylib
+*.a
+*.lib
+*.out
+*.exe
+*.pdb
+*.ilk
+*.exp
+
+# Binaries
+/game-release
+/game-release.exe
+
+# Build directories
+/build/
+/bin/
+/obj/
+/dist/
+
+# Logs and dumps
+*.log
+*.tmp
+*.swp
+*.swo
+*.pid
+core
+*.stackdump
+
+# IDE/editor
+.vscode/
+.idea/
+*.code-workspace
+*.sublime-*
+*.DS_Store
+Thumbs.db
+
+# Python/virtualenv leftovers
+__pycache__/
+*.pyc
+.venv/
+
+# Local configs
+*.user
+*.local
+*.cache/
