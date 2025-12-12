@@ -11,16 +11,21 @@
 *.pdb
 *.ilk
 *.exp
+*.gch
+*.pch
 
 # Binaries
 /game-release
 /game-release.exe
+/main
+/app
 
 # Build directories
 /build/
 /bin/
 /obj/
 /dist/
+/vendor/
 
 # Logs and dumps
 *.log
@@ -43,8 +48,19 @@ Thumbs.db
 __pycache__/
 *.pyc
 .venv/
+venv/
+
+# Node.js
+node_modules/
 
 # Local configs
 *.user
 *.local
 *.cache/
+
+# Archives
+*.zip
+*.rar
+*.7z
+*.tar.gz
+*.tar.bz2

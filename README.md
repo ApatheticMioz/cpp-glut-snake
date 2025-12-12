@@ -1,47 +1,90 @@
-# Snake Game (OpenGL/GLUT)
+# OpenGL Snake Game
 
-A classic snake implementation in C++ using OpenGL/GLUT for rendering. The game includes a menu with difficulty selection, high-score tracking, and recent score history stored on disk.
+A classic snake game implementation in C++ using OpenGL/GLUT for rendering. Features a full menu system, multiple difficulty levels, obstacle generation, and persistent score tracking.
+
+> **Status:** Archived / Refactored
 
 ## Features
-- Real-time snake gameplay with wraparound movement.
-- Menu flow with play, resume, difficulty selection, high score, and history panels.
-- Three difficulty presets that adjust frame rate and obstacle density.
-- Persistent score files: high score (highscore.txt) and last three scores (scores.txt).
 
-## Requirements
-- g++ with OpenGL/GLU and X11 development headers.
-- freeglut, GLEW, and FreeImage development libraries.
-- On Debian/Ubuntu, install via [install-libraries.sh](install-libraries.sh) or manually: `sudo apt-get install freeglut3-dev glew-utils libglew-dev libfreeimage-dev`.
+- Real-time snake gameplay with wraparound movement
+- Complete menu system with:
+  - Start/Resume game
+  - Difficulty selection
+  - High score display
+  - Game history (last 3 scores)
+- Three difficulty presets:
+  - **Easy:** 5 FPS, 1 obstacle set
+  - **Hard:** 15 FPS, 2 obstacle sets
+  - **Insane:** 30 FPS, 3 obstacle sets
+- Dynamic obstacle generation (lines, U-shapes, L-shapes, Z-shapes)
+- Regular food and super food pickups
+- Persistent score files saved to disk
 
-## Build
-From the repository root:
-
-1. Install dependencies (see above).
-2. Compile: `make` (builds the `game-release` binary).
-3. Clean artifacts: `make clean`.
-
-The [Makefile](Makefile) links against GLUT, GLU/GL, X11, and FreeImage.
-
-## Run
-Execute the built binary from the project root with an available X server:
+## Project Structure
 
 ```
+.
+├── game-release.cpp    # Main game loop, state machine, rendering, input
+├── util.cpp            # OpenGL drawing helpers (shapes, text, colors)
+├── util.h              # Header file with color definitions and function declarations
+├── Makefile            # Build rules for native binary
+├── install-libraries.sh # Dependency installer for Debian/Ubuntu
+├── scores.txt          # Last 3 game scores (runtime data)
+└── highscore.txt       # All-time high score (runtime data)
+```
+
+## Requirements
+
+- g++ compiler with C++11 support
+- OpenGL and GLU development headers
+- freeglut3 development libraries
+- GLEW development libraries
+- FreeImage development libraries
+- X11 development libraries (Linux)
+
+## Installation
+
+### Debian/Ubuntu
+
+```bash
+# Option 1: Use the provided script
+./install-libraries.sh
+
+# Option 2: Manual installation
+sudo apt-get install freeglut3-dev glew-utils libglew-dev libfreeimage-dev
+```
+
+### Build
+
+```bash
+# Compile the game
+make
+
+# Clean build artifacts
+make clean
+```
+
+## Usage
+
+Run the game from the project root with an X server available:
+
+```bash
 ./game-release
 ```
 
 ## Controls
-- Arrow keys: Move snake; navigate menu options and difficulty slider.
-- Enter: Select highlighted menu option or confirm dialogs.
-- Esc: Back to menu or exit from the menu.
-- P: Return to menu during gameplay.
 
-## Project layout
-- [game-release.cpp](game-release.cpp): Main game loop, state machine, rendering, input handling.
-- [util.cpp](util.cpp) / [util.h](util.h): OpenGL drawing helpers and color definitions.
-- [Makefile](Makefile): Build rules for the native binary.
-- [install-libraries.sh](install-libraries.sh): Convenience installer for Debian/Ubuntu dependencies.
-- [scores.txt](scores.txt), [highscore.txt](highscore.txt): Saved score data used at runtime.
+| Key | Action |
+|-----|--------|
+| Arrow Keys | Move snake / Navigate menus |
+| Enter | Select menu option / Confirm |
+| Esc | Back to menu / Exit game |
+| P | Pause and return to menu |
 
-## Notes
-- No automated tests are included; validate changes by building and running the game.
-- The game opens a GLUT window; ensure graphics drivers and X11 are available (use WSLg or a desktop Linux session).
+## License
+
+This project is licensed under the MIT License - see the [LICENSE](LICENSE) file for details.
+
+## Contributing
+
+Contributions are welcome! Please see [CONTRIBUTING.md](CONTRIBUTING.md) for guidelines.
